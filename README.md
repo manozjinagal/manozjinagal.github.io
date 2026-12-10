@@ -6,7 +6,8 @@
 >
 > ```bash
 > git checkout main
-> git checkout original-design -- .
+> git fetch origin original-design
+> git checkout origin/original-design -- .
 > git commit -m "Switch back to original design"
 > git push
 > ```
