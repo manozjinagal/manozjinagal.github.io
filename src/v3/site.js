@@ -19,7 +19,7 @@ export function initChrome() {
       const dark = isDark();
       themeBtn.innerHTML = dark ? sun : moon;
       themeBtn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
-      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0F1230' : '#F3F4FB');
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#000000' : '#FAF9F6');
     };
     paint();
     themeBtn.addEventListener('click', () => {
@@ -42,6 +42,19 @@ export function initChrome() {
     nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => set(false)));
     document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
   }
+  initReveal();
+}
+
+// Fade sections in as they scroll into view. Skipped when motion is reduced.
+export function initReveal(scope = document) {
+  const els = scope.querySelectorAll('.reveal:not(.in)');
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    els.forEach(el => el.classList.add('in')); return;
+  }
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -8% 0px' });
+  els.forEach(el => io.observe(el));
 }
 
 export function formatDate(d, opts = { day: 'numeric', month: 'short', year: 'numeric' }) {
