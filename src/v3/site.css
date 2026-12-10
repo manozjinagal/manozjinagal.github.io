@@ -14,8 +14,8 @@
   --btn-ink: #FFFFFF;
   --hero-glow: radial-gradient(60% 60% at 50% 0%, #EFE7DA 0%, transparent 70%);
 
-  --sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
-  --display: "Inter Tight", "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+  --sans: "Inter", "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  --display: "Inter Tight", "Inter", "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
   --gut: clamp(20px, 4vw, 40px);
   --wrap: min(1080px, 100% - 2 * var(--gut));
   --r-lg: 28px;
@@ -116,8 +116,12 @@ a:hover { text-decoration: underline; text-underline-offset: 0.18em; }
 /* ── Hero ──────────────────────────── */
 .hero { background: var(--hero-glow); padding: clamp(88px, 13vw, 168px) 0 clamp(64px, 9vw, 112px); }
 .hero .who { font-family: var(--display); font-weight: 600; font-size: clamp(19px, 2vw, 22px); letter-spacing: -0.02em; margin: 0 0 16px; }
-.hero h1 { max-width: 13ch; margin-inline: auto; }
-.hero h1 span { color: var(--muted); }
+/* Devanagari needs room for its vowel marks and no negative tracking, which breaks conjuncts */
+[lang="hi"] { font-family: "Noto Sans Devanagari", var(--sans); letter-spacing: 0; }
+.mark[lang="hi"] { font-weight: 600; font-size: 18px; }
+.hero h1.hi { font-weight: 700; font-size: clamp(52px, 9.4vw, 118px); line-height: 1.32; letter-spacing: 0; margin-inline: auto; }
+.hero .role { font-family: var(--display); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; font-size: clamp(26px, 3.6vw, 44px); margin: 6px 0 0; }
+.hero .role span { color: var(--muted); }
 .avail { display: inline-flex; align-items: center; gap: 10px; margin-top: 30px; font-size: 14px; color: var(--muted); }
 .avail i { width: 8px; height: 8px; border-radius: 50%; background: #30D158; box-shadow: 0 0 0 4px rgb(48 209 88 / .18); }
 
