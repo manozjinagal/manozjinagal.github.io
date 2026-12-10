@@ -5,96 +5,98 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Photographs by Manoz Jinagal</title>
 <meta name="description" content="Photographs by Manoz Jinagal: phone shots, skies and landscapes."/>
-<meta name="theme-color" content="#E6EAF0"/>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' fill='%23FBFCFD' stroke='%23C23A33' stroke-width='3'/%3E%3Ctext x='16' y='22' font-family='Courier' font-weight='700' font-size='17' text-anchor='middle' fill='%2313233F'%3EMJ%3C/text%3E%3C/svg%3E"/>
+<meta name="theme-color" content="#F3F4FB"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232B33C9'/%3E%3Ctext x='16' y='22.5' font-family='Arial' font-weight='800' font-size='16' text-anchor='middle' fill='%23FFCF3F'%3EMJ%3C/text%3E%3C/svg%3E"/>
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,400&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="src/v2/form.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,300..900&family=Literata:ital,opsz,wght@0,7..72,300..700;1,7..72,400&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="src/v3/site.css"/>
 </head>
 <body>
-
-<main class="sheet">
-
-  <header class="masthead">
-    <a class="mast-id" href="index.html" aria-label="Manoz Jinagal, home">
-      <span class="mast-form"><b>Form MJ-1500</b><br/>Professional record of Manoz Jinagal</span>
-    </a>
-    <button class="mast-toggle" aria-expanded="false" aria-controls="mast-nav">Menu</button>
-    <nav class="mast-nav" id="mast-nav" aria-label="Main">
-      <a href="index.html#experience">Work</a>
-      <a href="index.html#skills">Skills</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="index.html" aria-label="Manoz Jinagal, home">Manoz<span>.</span></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="index.html#work">Work</a>
       <a href="index.html#projects">Projects</a>
       <a href="photography.html" aria-current="page">Photographs</a>
       <a href="blog.html">Writing</a>
       <a href="index.html#contact">Contact</a>
     </nav>
+    <button class="icon-btn theme-btn" type="button" aria-label="Switch colour theme"></button>
+    <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+  <header class="page-head">
+    <div class="wrap">
+      <h1 class="page-title">Photographs</h1>
+      <p>Phone shots, skies and a few wallpapers I keep coming back to. Select a photo to see it larger.</p>
+    </div>
   </header>
 
-  <section class="blk" aria-labelledby="ph-h">
-    <div class="blk-head">
-      <h1 id="ph-h" style="margin:0;font-stretch:80%;font-weight:800;font-size:17px;color:var(--drop)">Attachment A: photographs</h1>
-      <p>Choose a set, then select a photo to see it larger.</p>
+  <section class="sec">
+    <div class="wrap">
+      <fieldset class="filters" id="filters"><legend class="sr-only">Show photographs from</legend></fieldset>
+      <div class="gallery" id="gallery"><p class="empty">Loading photographs…</p></div>
     </div>
-    <fieldset class="filters" id="filters" style="margin:0;border:0;border-bottom:1px solid var(--drop-line)">
-      <legend class="sr-only">Show photographs from</legend>
-    </fieldset>
-    <div class="plates" id="plates"><p class="empty">Loading photographs…</p></div>
   </section>
-
 </main>
 
 <footer class="foot">
-  <span class="cut">Form MJ-1500. Do not write below this line.</span>
-  <span><a href="index.html">Back to the full record</a></span>
+  <div class="wrap">
+    <span>Manoz Jinagal, Mohali, India</span>
+    <span>Built by hand in HTML and CSS. Source on <a href="https://github.com/manozjinagal/manozjinagal.github.io">GitHub</a>.</span>
+  </div>
 </footer>
 
 <dialog class="viewer" id="viewer" aria-label="Photograph">
   <figure>
     <img id="v-img" alt=""/>
     <figcaption>
-      <div class="f" style="border:0"><span class="f-l" id="v-cat"></span><span class="f-v" id="v-title"></span></div>
-      <div class="ctrl">
+      <span><span id="v-title"></span><br/><small id="v-cat"></small></span>
+      <span class="ctrl">
         <button type="button" id="v-prev">Previous</button>
         <button type="button" id="v-next">Next</button>
         <button type="button" id="v-close">Close</button>
-      </div>
+      </span>
     </figcaption>
   </figure>
 </dialog>
 
 <script type="module">
-import { initNav, escapeHtml, photoTitle, loadPhotos } from './src/v2/site.js';
-initNav();
+import { initChrome, escapeHtml, photoTitle, loadPhotos } from './src/v3/site.js';
+initChrome();
 
-const plates = document.getElementById('plates');
+const gallery = document.getElementById('gallery');
 const filters = document.getElementById('filters');
 const viewer = document.getElementById('viewer');
 let all = [], shown = [], idx = 0;
+const label = s => s.replace(/^\w/, ch => ch.toUpperCase());
 
 function render(cat) {
   shown = cat === 'all' ? all : all.filter(p => p.category === cat);
-  plates.innerHTML = shown.map((p, i) => `
-    <button class="plate" type="button" data-i="${i}">
-      <span class="img"><img src="${encodeURI(p.path)}" alt="${escapeHtml(photoTitle(p))}" loading="lazy"/></span>
-      <span class="cap"><span class="f-v">${escapeHtml(photoTitle(p))}</span><span class="f-l">${escapeHtml(p.categoryName)}</span></span>
+  gallery.innerHTML = shown.map((p, i) => `
+    <button class="ph" type="button" data-i="${i}" aria-label="Open ${escapeHtml(photoTitle(p))}">
+      <img src="${encodeURI(p.path)}" alt="${escapeHtml(photoTitle(p))}" loading="lazy"/>
     </button>`).join('') || '<p class="empty">No photographs in this set yet.</p>';
 }
 
 function open(i) {
   idx = (i + shown.length) % shown.length;
   const p = shown[idx];
-  document.getElementById('v-img').src = encodeURI(p.path);
-  document.getElementById('v-img').alt = photoTitle(p);
+  const img = document.getElementById('v-img');
+  img.src = encodeURI(p.path);
+  img.alt = photoTitle(p);
   document.getElementById('v-title').textContent = photoTitle(p);
-  document.getElementById('v-cat').textContent = `${p.categoryName}, ${idx + 1} of ${shown.length}`;
+  document.getElementById('v-cat').textContent = `${label(p.categoryName)}, ${idx + 1} of ${shown.length}`;
   if (!viewer.open) viewer.showModal();
 }
 
-plates.addEventListener('click', e => {
-  const b = e.target.closest('.plate');
-  if (b) open(+b.dataset.i);
-});
+gallery.addEventListener('click', e => { const b = e.target.closest('.ph'); if (b) open(+b.dataset.i); });
 document.getElementById('v-prev').onclick = () => open(idx - 1);
 document.getElementById('v-next').onclick = () => open(idx + 1);
 document.getElementById('v-close').onclick = () => viewer.close();
@@ -112,16 +114,11 @@ loadPhotos().then(photos => {
     cats.push({ id, name: list[0].categoryName, n: list.length });
   });
   filters.insertAdjacentHTML('beforeend', cats.map((c, i) => `
-    <label><input type="radio" name="cat" value="${escapeHtml(c.id)}" ${i ? '' : 'checked'}/><span class="box" aria-hidden="true">${i ? '' : 'X'}</span>
-    ${escapeHtml(c.name.replace(/^\w/, ch => ch.toUpperCase()))} <span class="n">${c.n}</span></label>`).join(''));
-  filters.addEventListener('change', e => {
-    filters.querySelectorAll('.box').forEach(b => { b.textContent = ''; });
-    e.target.nextElementSibling.textContent = 'X';
-    render(e.target.value);
-  });
+    <label><input type="radio" name="cat" value="${escapeHtml(c.id)}" ${i ? '' : 'checked'}/><span>${escapeHtml(label(c.name))}<small>${c.n}</small></span></label>`).join(''));
+  filters.addEventListener('change', e => render(e.target.value));
   render('all');
 }).catch(() => {
-  plates.innerHTML = '<p class="empty">Photographs couldn’t load. Refresh the page to try again.</p>';
+  gallery.innerHTML = '<p class="empty">Photographs couldn’t load. Refresh the page to try again.</p>';
 });
 </script>
 </body>

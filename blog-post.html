@@ -4,45 +4,46 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Writing by Manoz Jinagal</title>
-<meta name="theme-color" content="#E6EAF0"/>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' fill='%23FBFCFD' stroke='%23C23A33' stroke-width='3'/%3E%3Ctext x='16' y='22' font-family='Courier' font-weight='700' font-size='17' text-anchor='middle' fill='%2313233F'%3EMJ%3C/text%3E%3C/svg%3E"/>
+<meta name="theme-color" content="#F3F4FB"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232B33C9'/%3E%3Ctext x='16' y='22.5' font-family='Arial' font-weight='800' font-size='16' text-anchor='middle' fill='%23FFCF3F'%3EMJ%3C/text%3E%3C/svg%3E"/>
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,400&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="src/v2/form.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,300..900&family=Literata:ital,opsz,wght@0,7..72,300..700;1,7..72,400&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="src/v3/site.css"/>
 </head>
 <body>
-
-<main class="sheet">
-
-  <header class="masthead">
-    <a class="mast-id" href="index.html" aria-label="Manoz Jinagal, home">
-      <span class="mast-form"><b>Form MJ-1500</b><br/>Professional record of Manoz Jinagal</span>
-    </a>
-    <button class="mast-toggle" aria-expanded="false" aria-controls="mast-nav">Menu</button>
-    <nav class="mast-nav" id="mast-nav" aria-label="Main">
-      <a href="index.html#experience">Work</a>
-      <a href="index.html#skills">Skills</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="index.html" aria-label="Manoz Jinagal, home">Manoz<span>.</span></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="index.html#work">Work</a>
       <a href="index.html#projects">Projects</a>
       <a href="photography.html">Photographs</a>
-      <a href="blog.html" aria-current="page">Writing</a>
+      <a href="blog.html">Writing</a>
       <a href="index.html#contact">Contact</a>
     </nav>
-  </header>
+    <button class="icon-btn theme-btn" type="button" aria-label="Switch colour theme"></button>
+    <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
 
-  <article id="post"><p class="empty">Loading post…</p></article>
-
+<main id="main">
+  <article class="article"><div class="wrap" id="post"><p class="empty">Loading post…</p></div></article>
 </main>
 
 <footer class="foot">
-  <span class="cut">Form MJ-1500. Do not write below this line.</span>
-  <span><a href="blog.html">All writing</a></span>
+  <div class="wrap">
+    <span>Manoz Jinagal, Mohali, India</span>
+    <span>Built by hand in HTML and CSS. Source on <a href="https://github.com/manozjinagal/manozjinagal.github.io">GitHub</a>.</span>
+  </div>
 </footer>
 
 <script type="module">
-import { initNav, escapeHtml, formatDate } from './src/v2/site.js';
+import { initChrome, escapeHtml, formatDate } from './src/v3/site.js';
 import { parseMarkdown } from './src/utils/markdown.js';
-initNav();
+initChrome();
 
 const root = document.getElementById('post');
 const file = new URLSearchParams(location.search).get('post');
@@ -69,23 +70,16 @@ if (!file || !/^[\w.-]+\.md$/.test(file)) {
       }
       const title = meta.title || file.replace(/\.md$/, '').replace(/[-_]/g, ' ');
       const words = body.split(/\s+/).length;
-      const tags = meta.tags ? meta.tags.split(',').map(t => t.trim()).filter(Boolean) : [];
       document.title = `${title}, by Manoz Jinagal`;
-
+      const date = meta.date ? formatDate(meta.date, { day: 'numeric', month: 'long', year: 'numeric' }) : '';
       root.innerHTML = `
-        <div class="blk-head"><span style="font-stretch:80%;font-weight:800;font-size:17px;color:var(--drop)">Attachment B: writing</span>
-          <p><a href="blog.html">All posts</a></p></div>
-        <div class="grid g-3">
-          <div class="f"><span class="f-l">Date</span><span class="f-v">${formatDate(meta.date || '', { day: 'numeric', month: 'long', year: 'numeric' })}</span></div>
-          <div class="f"><span class="f-l">Topic</span><span class="f-v">${escapeHtml(meta.category || 'General')}</span></div>
-          <div class="f"><span class="f-l">Reading time</span><span class="f-v">${Math.ceil(words / 200)} min, ${words.toLocaleString()} words</span></div>
-        </div>
-        <div class="article">
+        <header class="article-head">
+          <p class="article-meta"><a href="blog.html">Writing</a>, ${escapeHtml(meta.category || 'General')}</p>
           <h1 class="article-title">${escapeHtml(title)}</h1>
-          ${tags.length ? `<p class="codes" style="margin:10px 0 0">${tags.map(escapeHtml).join(' / ')}</p>` : ''}
-          <div class="prose">${parseMarkdown(body)}</div>
-          <p style="margin-top:40px"><a class="btn ghost" href="blog.html">Back to all posts</a></p>
-        </div>`;
+          <p class="article-meta" style="margin:16px 0 0">${escapeHtml(date)}${date ? ', ' : ''}${Math.ceil(words / 200)} min read</p>
+        </header>
+        <div class="prose">${parseMarkdown(body)}</div>
+        <p style="margin-top:48px"><a class="more" href="blog.html">Back to all posts</a></p>`;
     })
     .catch(() => fail('This post couldn’t be found.'));
 }

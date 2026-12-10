@@ -1,6 +1,6 @@
 # Manoz Jinagal — Portfolio
 
-> **Current design: "Form MJ-1500".** The site is laid out like a healthcare claim form: red printed boxes and labels, with the information typed in. Its styles and scripts live in `src/v2/`.
+> **Current design: "Ultramarine".** A personal portfolio with the name set large on an ultramarine field, cool paper-white pages, sunflower-yellow accents and a light/dark switch. Typefaces are Anybody (display, variable width) and Literata (text). Styles and scripts live in `src/v3/`.
 >
 > **The original space design is kept on the [`original-design`](https://github.com/manozjinagal/manozjinagal.github.io/tree/original-design) branch.** To switch back, restore it onto `main` and push:
 >
