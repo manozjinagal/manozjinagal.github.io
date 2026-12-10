@@ -1,3 +1,22 @@
+# Manoz Jinagal — Portfolio
+
+> **Current design: "Form MJ-1500".** The site is laid out like a healthcare claim form: red printed boxes and labels, with the information typed in. Its styles and scripts live in `src/v2/`.
+>
+> **The original space design is kept on the [`original-design`](https://github.com/manozjinagal/manozjinagal.github.io/tree/original-design) branch.** To switch back, restore it onto `main` and push:
+>
+> ```bash
+> git checkout main
+> git checkout original-design -- .
+> git commit -m "Switch back to original design"
+> git push
+> ```
+>
+> GitHub Pages redeploys automatically after every push to `main`.
+>
+> Photos, blog posts and their generator scripts are shared by both designs. The notes below describe the original design.
+
+---
+
 # Manoz Jinagal — Space Portfolio
 
 A production-grade personal portfolio with space/NASA aesthetics, photography showcase, and blog — deployable to GitHub Pages.

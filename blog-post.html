@@ -2,165 +2,93 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Blog Post — Manoz Jinagal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Writing by Manoz Jinagal</title>
+<meta name="theme-color" content="#E6EAF0"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' fill='%23FBFCFD' stroke='%23C23A33' stroke-width='3'/%3E%3Ctext x='16' y='22' font-family='Courier' font-weight='700' font-size='17' text-anchor='middle' fill='%2313233F'%3EMJ%3C/text%3E%3C/svg%3E"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,600;1,200;1,300&family=Space+Mono:wght@400;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="src/styles/base.css"/>
-<link rel="stylesheet" href="src/styles/components.css"/>
-<link rel="stylesheet" href="src/styles/animations.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,400&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="src/v2/form.css"/>
 </head>
 <body>
 
-<div id="progress-bar"></div>
-<div id="cursor"></div>
-<div id="cursor-ring"></div>
-<canvas id="star-canvas"></canvas>
-<div id="nebula"></div>
+<main class="sheet">
 
-<svg id="rocket-indicator" viewBox="0 0 18 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <path d="M9 1C9 1 3.5 7 3.5 15H14.5C14.5 7 9 1 9 1Z" fill="#ff6030" stroke="#ff9060" stroke-width=".4"/>
-  <rect x="6.5" y="14" width="5" height="7" rx="1" fill="#a066ff"/>
-  <ellipse cx="9" cy="23" rx="2.5" ry="4.5" fill="url(#fl4)"/>
-  <defs><radialGradient id="fl4" cx="50%" cy="25%" r="60%"><stop offset="0%" stop-color="#fff"/><stop offset="35%" stop-color="#ff8800"/><stop offset="100%" stop-color="#ff3300" stop-opacity="0"/></radialGradient></defs>
-</svg>
+  <header class="masthead">
+    <a class="mast-id" href="index.html" aria-label="Manoz Jinagal, home">
+      <span class="mast-form"><b>Form MJ-1500</b><br/>Professional record of Manoz Jinagal</span>
+    </a>
+    <button class="mast-toggle" aria-expanded="false" aria-controls="mast-nav">Menu</button>
+    <nav class="mast-nav" id="mast-nav" aria-label="Main">
+      <a href="index.html#experience">Work</a>
+      <a href="index.html#skills">Skills</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="photography.html">Photographs</a>
+      <a href="blog.html" aria-current="page">Writing</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
 
-<nav id="nav">
-  <a class="nav-logo" href="index.html">Manoz Jinagal</a>
-  <div class="nav-links" id="nav-links">
-    <a href="index.html">Home</a>
-    <a href="photography.html">Photography</a>
-    <a href="blog.html" class="active">Blog</a>
-    <a href="index.html#contact">Contact</a>
-  </div>
-  <button class="nav-hamburger" id="hamburger"><span></span><span></span><span></span></button>
-</nav>
+  <article id="post"><p class="empty">Loading post…</p></article>
 
-  <a href="blog.html" class="mobile-back" style="margin:calc(var(--nav-h) + 16px) 0 0 var(--wrap-px);display:none;" id="mobile-back-btn">← All Posts</a>
-<div id="post-root">
-  <div style="min-height:80vh;display:flex;align-items:center;justify-content:center;">
-    <div class="spinner"></div>
-  </div>
-</div>
+</main>
 
-<div class="wrap">
-<footer class="site-footer">
-  <div class="footer-inner">
-    <a href="blog.html" style="font-family:'Space Mono',monospace;font-size:9px;color:#4a6080;letter-spacing:.12em;text-transform:uppercase;transition:color .2s;" onmouseover="this.style.color='#89c4ff'" onmouseout="this.style.color='#4a6080'">← All Posts</a>
-    <span class="footer-name">Manoz Jinagal</span>
-    <span class="footer-copy">© 2026</span>
-  </div>
+<footer class="foot">
+  <span class="cut">Form MJ-1500. Do not write below this line.</span>
+  <span><a href="blog.html">All writing</a></span>
 </footer>
-</div>
 
 <script type="module">
-import { initStarfield, initNebula } from './src/utils/canvas.js';
-import { parseMarkdown }             from './src/utils/markdown.js';
-initStarfield();
-initNebula();
+import { initNav, escapeHtml, formatDate } from './src/v2/site.js';
+import { parseMarkdown } from './src/utils/markdown.js';
+initNav();
 
-// Cursor
-const cur=document.getElementById('cursor'),curR=document.getElementById('cursor-ring');
-let mx=0,my=0,rx=0,ry=0;
-document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
-(function animR(){rx+=(mx-rx)*.13;ry+=(my-ry)*.13;curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(animR);})();
+const root = document.getElementById('post');
+const file = new URLSearchParams(location.search).get('post');
 
-// Scroll
-const rocket=document.getElementById('rocket-indicator'),prog=document.getElementById('progress-bar');
-window.addEventListener('scroll',()=>{const p=window.scrollY/(document.body.scrollHeight-window.innerHeight);prog.style.width=(p*100)+'%';rocket.style.top=(16+p*(window.innerHeight-52))+'px';},{passive:true});
-rocket.style.top='16px';
-
-// Hamburger
-document.getElementById('hamburger')?.addEventListener('click',()=>document.getElementById('nav-links').classList.toggle('open'));
-
-// ── BLOG POST LOADER ──
-function formatDate(d){ try{return new Date(d).toLocaleDateString('en-IN',{year:'numeric',month:'long',day:'numeric'});}catch(_){return d;} }
-
-async function loadPost() {
-  const params   = new URLSearchParams(window.location.search);
-  const filename = params.get('post');
-  const root     = document.getElementById('post-root');
-
-  if (!filename) {
-    root.innerHTML = `<div class="blog-post-wrap"><p style="color:#ff8080;font-family:'Space Mono',monospace">// No post specified. <a href="blog.html" style="color:#89c4ff">← Back to blog</a></p></div>`;
-    return;
-  }
-
-  try {
-    // Load the raw markdown file
-    const res = await fetch(`public/blog/${filename}`);
-    if (!res.ok) throw new Error('Post not found');
-    const raw = await res.text();
-
-    // Parse frontmatter
-    const fmMatch = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
-    let meta = {}, body = raw;
-    if (fmMatch) {
-      fmMatch[1].split('\n').forEach(line => {
-        const [k,...v] = line.split(':');
-        if(k&&v.length) meta[k.trim()] = v.join(':').trim().replace(/^['"]|['"]$/g,'');
-      });
-      body = fmMatch[2].trim();
-    }
-
-    const title   = meta.title   || filename.replace(/\.md$/,'').replace(/[-_]/g,' ');
-    const date    = meta.date    || '';
-    const cat     = meta.category|| 'General';
-    const cover   = meta.cover   || null;
-    const tags    = meta.tags    ? meta.tags.split(',').map(t=>t.trim()) : [];
-    const words   = body.split(/\s+/).length;
-    const readMin = Math.ceil(words/200);
-
-    // Update page title
-    document.title = `${title} — Manoz Jinagal`;
-
-    // Render
-    root.innerHTML = `
-      <div class="blog-post-wrap">
-        <div class="post-header">
-          <div class="post-meta">
-            <span class="blog-cat">${cat}</span>
-            <span class="blog-date">${formatDate(date)}</span>
-            <span class="blog-read-time">${readMin} min read · ${words.toLocaleString()} words</span>
-          </div>
-          <h1 class="post-title">${title}</h1>
-          ${tags.length ? `<div class="proj-tags" style="margin-bottom:20px">${tags.map(t=>`<span class="proj-tag">${t}</span>`).join('')}</div>` : ''}
-          ${cover ? `<img class="post-cover" src="${cover}" alt="${title}" loading="lazy"/>` : ''}
-        </div>
-        <div class="post-content" id="post-content">${parseMarkdown(body)}</div>
-        <div style="margin-top:56px;padding-top:28px;border-top:1px solid rgba(137,196,255,.12);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
-          <a href="blog.html" class="btn btn--accent" style="font-size:11px;padding:10px 24px;">← Back to Blog</a>
-          <div style="font-family:'Space Mono',monospace;font-size:9px;color:#4a6080;letter-spacing:.1em">MANOZ JINAGAL · ${new Date().getFullYear()}</div>
-        </div>
-      </div>`;
-
-    // Animate content sections
-    setTimeout(() => {
-      document.querySelector('.post-header')?.classList.add('section','visible');
-    }, 100);
-
-  } catch(err) {
-    root.innerHTML = `
-      <div class="blog-post-wrap">
-        <div class="empty-state">
-          <p style="font-size:32px;margin-bottom:16px">📡</p>
-          <p style="color:#ddeeff;font-size:14px;margin-bottom:8px">Post not found.</p>
-          <p>The file <code style="color:#89c4ff">${filename}</code> doesn't exist in <code>public/blog/</code></p>
-          <br/><a href="blog.html" style="color:#89c4ff;font-family:'Space Mono',monospace;font-size:11px">← Back to Blog</a>
-        </div>
-      </div>`;
-  }
+function fail(msg) {
+  root.innerHTML = `<p class="empty">${msg} <a href="blog.html">See all posts</a>.</p>`;
 }
 
-// Show mobile back button
-if (window.innerWidth <= 768) {
-  const btn = document.getElementById('mobile-back-btn');
-  if (btn) btn.style.display = 'inline-flex';
-}
+if (!file || !/^[\w.-]+\.md$/.test(file)) {
+  fail('This link doesn’t point to a post.');
+} else {
+  fetch(`public/blog/${file}`)
+    .then(r => (r.ok ? r.text() : Promise.reject()))
+    .then(raw => {
+      const m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
+      const meta = {};
+      let body = raw;
+      if (m) {
+        m[1].split('\n').forEach(line => {
+          const [k, ...v] = line.split(':');
+          if (k && v.length) meta[k.trim()] = v.join(':').trim().replace(/^['"]|['"]$/g, '');
+        });
+        body = m[2].trim();
+      }
+      const title = meta.title || file.replace(/\.md$/, '').replace(/[-_]/g, ' ');
+      const words = body.split(/\s+/).length;
+      const tags = meta.tags ? meta.tags.split(',').map(t => t.trim()).filter(Boolean) : [];
+      document.title = `${title}, by Manoz Jinagal`;
 
-loadPost();
+      root.innerHTML = `
+        <div class="blk-head"><span style="font-stretch:80%;font-weight:800;font-size:17px;color:var(--drop)">Attachment B: writing</span>
+          <p><a href="blog.html">All posts</a></p></div>
+        <div class="grid g-3">
+          <div class="f"><span class="f-l">Date</span><span class="f-v">${formatDate(meta.date || '', { day: 'numeric', month: 'long', year: 'numeric' })}</span></div>
+          <div class="f"><span class="f-l">Topic</span><span class="f-v">${escapeHtml(meta.category || 'General')}</span></div>
+          <div class="f"><span class="f-l">Reading time</span><span class="f-v">${Math.ceil(words / 200)} min, ${words.toLocaleString()} words</span></div>
+        </div>
+        <div class="article">
+          <h1 class="article-title">${escapeHtml(title)}</h1>
+          ${tags.length ? `<p class="codes" style="margin:10px 0 0">${tags.map(escapeHtml).join(' / ')}</p>` : ''}
+          <div class="prose">${parseMarkdown(body)}</div>
+          <p style="margin-top:40px"><a class="btn ghost" href="blog.html">Back to all posts</a></p>
+        </div>`;
+    })
+    .catch(() => fail('This post couldn’t be found.'));
+}
 </script>
-<script src="src/utils/music-player.js"></script>
 </body>
 </html>
