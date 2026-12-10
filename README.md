@@ -1,6 +1,6 @@
 # Manoz Jinagal — Portfolio
 
-> **Current design: "Ultramarine".** A personal portfolio with the name set large on an ultramarine field, cool paper-white pages, sunflower-yellow accents and a light/dark switch. Typefaces are Anybody (display, variable width) and Literata (text). Styles and scripts live in `src/v3/`.
+> **Current design.** A calm, product-site style portfolio: warm neutral canvas (pure black in dark mode), large tightly set Inter headlines, rounded tiles, and a light/dark switch. Styles and scripts live in `src/v3/`.
 >
 > **The original space design is kept on the [`original-design`](https://github.com/manozjinagal/manozjinagal.github.io/tree/original-design) branch.** To switch back, restore it onto `main` and push:
 >
